@@ -13,7 +13,7 @@ jobs:
   verify:
     permissions:
       contents: read
-    uses: davcs86/homelab-platform/.github/workflows/platform-verify.yml@43bd49e89fe3d3c4618342c3f9871af33102ddd9d68089f21230a1c83fe90fec  # v0.2.1
+    uses: davcs86/homelab-platform/.github/workflows/platform-verify.yml@87122f9d3ebf1c8641f0395131d2f93879e9d11b34b25c2f2ff1fb55149d731c  # v0.2.2
     with:
       environment: production
     secrets: inherit
