@@ -33,7 +33,7 @@ jobs:
   node-admin:
     permissions:
       contents: read
-    uses: davcs86/homelab-platform/.github/workflows/platform-node-admin.yml@80e857d564a0aba31a6c4af2817ff0ddad4d6acf491a5cc7f33f2c321272ea67  # v0.2.0
+    uses: davcs86/homelab-platform/.github/workflows/platform-node-admin.yml@43bd49e89fe3d3c4618342c3f9871af33102ddd9d68089f21230a1c83fe90fec  # v0.2.1
     with:
       environment: production
       state_token_required: true
