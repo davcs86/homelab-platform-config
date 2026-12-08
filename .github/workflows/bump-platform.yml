@@ -1,0 +1,21 @@
+---
+name: bump-platform
+
+# Opens one PR moving every caller to one platform release; merging deploys nothing.
+# Needs PLATFORM_BUMP_TOKEN in the platform-bump environment (the platform's docs/runbooks/github-push-token.md).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Pin this release (vX.Y.Z), skipping the 14-day cooldown; empty pins the newest release out 14 days
+        required: false
+        default: ""
+  schedule:
+    - cron: "41 19 * * 1"   # weekly, Mondays
+
+jobs:
+  bump-platform:
+    uses: davcs86/homelab-platform/.github/workflows/platform-bump-platform.yml@a1bb372b372c074683cd6e7d0555d56dcb6b0e920d7fdcc9a52c1fdeb367e3ee  # v0.2.6
+    with:
+      tag: ${{ inputs.tag }}
+    secrets: inherit

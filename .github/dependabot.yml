@@ -9,5 +9,8 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 14
+    # bump-platform moves the platform's callers, platform_ref included; Dependabot would leave platform_ref behind.
+    ignore:
+      - dependency-name: "davcs86/homelab-platform/*"
     commit-message:
       prefix: "chore(deps)"
