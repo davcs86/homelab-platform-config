@@ -31,7 +31,7 @@ jobs:
   deploy:
     permissions:
       contents: read
-    uses: davcs86/homelab-platform/.github/workflows/platform-deploy.yml@87122f9d3ebf1c8641f0395131d2f93879e9d11b34b25c2f2ff1fb55149d731c  # v0.2.2
+    uses: davcs86/homelab-platform/.github/workflows/platform-deploy.yml@2ba966badb1db480ee7240962063071446387f724969fa81af38055ded2aa7fb  # v0.2.4
     with:
       environment: production
       state_token_required: true
