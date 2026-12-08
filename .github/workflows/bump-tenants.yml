@@ -20,7 +20,7 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
-    uses: davcs86/homelab-platform/.github/workflows/platform-bump-tenants.yml@2ba966badb1db480ee7240962063071446387f724969fa81af38055ded2aa7fb  # v0.2.4
+    uses: davcs86/homelab-platform/.github/workflows/platform-bump-tenants.yml@557e24a7e66a7bb55aacd4270186970d024fe9ce984f4e086a4ff4c4b729cf1c  # v0.2.5
     with:
       tenant: ${{ inputs.tenant }}
       digests: ${{ inputs.digests }}
