@@ -26,15 +26,18 @@ fake values encrypted with a public test key. Replace all of it.
 4. **Run `init-secrets`** (Actions). It generates and encrypts the instance's secrets and commits them, replacing the fake ones.
 5. **Run `deploy`** with mode `provision`, then `bootstrap`, then `tailnet` for every run after. `deploy` asks you to type
    the edge host's name as `inventory/hosts.yml` spells it.
-6. **Run `verify`** (and add a `schedule:` to it and to `bump-tenants` if you want them daily; this template runs neither on a timer).
+6. **Run `verify`** (and add a `schedule:` to it and to `bump-tenants` if you want them daily; neither runs on a timer).
 
 `check-instance` runs on every pull request and push; it needs no secret.
 
 ## Updating the platform
 
 Every workflow here calls the platform's reusable workflow at one full commit (`uses: davcs86/homelab-platform/...@<sha>`).
-Dependabot proposes a new commit weekly, two weeks after a release; review the platform's release notes, merge, and run `deploy`.
+`bump-platform` opens one pull request moving them all weekly, two weeks after a release; review the platform's release notes,
+merge, and run `deploy`. It needs the `platform-bump` environment and its `PLATFORM_BUMP_TOKEN` secret:
+[github-push-token.md § The platform bump token](https://github.com/davcs86/homelab-platform/blob/main/docs/runbooks/github-push-token.md#the-platform-bump-token).
 
 ## This template
 
 `refresh` copies the newest release's example instance over the template weekly (not `.github/`, not this README). It runs only in the template itself, never in a repository created from it.
+`bump-platform` is the reverse: it never runs here, so the template's callers move to a new platform release by a pull request.
