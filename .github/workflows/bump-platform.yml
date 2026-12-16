@@ -15,6 +15,8 @@ on:
 
 jobs:
   bump-platform:
+    # The template's own pins move by hand; this runs in the repositories made from it.
+    if: ${{ !github.event.repository.is_template }}
     uses: davcs86/homelab-platform/.github/workflows/platform-bump-platform.yml@579cfacb5cf00a5a53533ddf928b2df0eb632a9decad2bd0995da1a90f4a8ac8  # v0.3.0
     with:
       tag: ${{ inputs.tag }}
