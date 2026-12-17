@@ -39,5 +39,5 @@ merge, and run `deploy`. It needs the `platform-bump` environment and its `PLATF
 
 ## This template
 
-`refresh` copies the newest release's example instance over the template weekly (not `.github/`, not this README). It runs only in the template itself, never in a repository created from it.
+`refresh` copies the newest release's example instance over the template weekly (not `.github/`, not this README). It also copies the home-side fragments of `homelab-proxmox`'s newest release into `home-example/`, a folder nothing reads: see its README when the instance gains a Proxmox node, a database host or app VMs. It runs only in the template itself, never in a repository created from it.
 `bump-platform` is the reverse: it never runs here, so the template's callers move to a new platform release by a pull request.
