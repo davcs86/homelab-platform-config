@@ -16,3 +16,13 @@ jobs:
     with:
       start_images: false
       require_rules: false
+
+  # home-example/ is inert: the home-side fragments of homelab-proxmox's example, never its secrets/ or tenants/.
+  home-example:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: home-example holds its README and the four fragments, and no secrets/ or tenants/
+        run: bash .github/scripts/home-example.sh check
