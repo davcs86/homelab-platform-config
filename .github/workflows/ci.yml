@@ -26,3 +26,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: home-example holds its README and the four fragments, and no secrets/ or tenants/
         run: bash .github/scripts/home-example.sh check
+
+  # The only check main should require; it fails when a job above fails, is cancelled or is skipped.
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs: [check-instance, home-example]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do
+            if [ "$r" != success ]; then echo "::error::results: $RESULTS"; exit 1; fi
+          done
