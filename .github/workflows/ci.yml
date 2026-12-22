@@ -8,6 +8,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# A pull request's new commit cancels the run of its previous one. A push to main or a dispatch (the bump
+# workflow starts CI on its branch) groups by its own commit and is never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check-instance:
     permissions:
@@ -20,10 +26,13 @@ jobs:
   # home-example/ is inert: the home-side fragments of homelab-proxmox's example, never its secrets/ or tenants/.
   home-example:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - name: home-example holds its README and the four fragments, and no secrets/ or tenants/
         run: bash .github/scripts/home-example.sh check
 
