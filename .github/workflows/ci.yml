@@ -18,7 +18,7 @@ jobs:
   check-instance:
     permissions:
       contents: read
-    uses: davcs86/homelab-platform/.github/workflows/platform-check-instance.yml@579cfacb5cf00a5a53533ddf928b2df0eb632a9decad2bd0995da1a90f4a8ac8  # v0.3.0
+    uses: davcs86/homelab-platform/.github/workflows/platform-check-instance.yml@273e2788338afbbf090bd77331e9518ad9eb76c0f28856b92b93b7bfb52abb5f  # v0.7.0
     with:
       start_images: false
       require_rules: false
