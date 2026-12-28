@@ -7,6 +7,9 @@ secrets (encrypted) and tenants; the platform's code runs from the commit its wo
 Everything here is invented: names are on `example.com`, addresses are documentation ranges, and `secrets/` holds
 fake values encrypted with a public test key. Replace all of it.
 
+Why the platform, its home side and your values are separate repositories:
+[How this is built](https://github.com/davcs86/homelab-platform/blob/main/docs/how-this-is-built.md).
+
 ## Set up
 
 1. **Create a private repository from this template** (Use this template → Create a new repository → Private).
