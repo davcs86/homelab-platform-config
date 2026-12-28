@@ -27,13 +27,15 @@ fake values encrypted with a public test key. Replace all of it.
 5. **Run `deploy`** with mode `provision`, then `bootstrap`, then `tailnet` for every run after. `deploy` asks you to type
    the edge host's name as `inventory/hosts.yml` spells it.
 6. **Run `verify`** (and add a `schedule:` to it and to `bump-tenants` if you want them daily; neither runs on a timer).
+7. **Run `backup-drill`** once backups are set up: `verify` does not test a restore; this takes a backup and restores it
+   into a scratch container.
 
 `check-instance` runs on every pull request and push; it needs no secret.
 
 ## Updating the platform
 
 Every workflow here calls the platform's reusable workflow at one full commit (`uses: davcs86/homelab-platform/...@<sha>`).
-`bump-platform` opens one pull request moving them all weekly, two weeks after a release; review the platform's release notes,
+`bump-platform` opens one pull request moving them all weekly, to the newest release; review the platform's release notes,
 merge, and run `deploy`. It needs the `platform-bump` environment and its `PLATFORM_BUMP_TOKEN` secret:
 [github-push-token.md § The platform bump token](https://github.com/davcs86/homelab-platform/blob/main/docs/runbooks/github-push-token.md#the-platform-bump-token).
 

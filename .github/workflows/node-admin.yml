@@ -21,6 +21,9 @@ on:
       device:
         description: "set-tags / force-reauth / remove-device: device name or ID (see list-devices)"
         required: false
+      confirm:
+        description: "force-reauth / remove-device: the value of device, typed a second time"
+        required: false
       tags:
         description: "set-tags, or optional on approve-device for servers: e.g. xstockstrat or db,backup (tag: prefix optional)"
         required: false
@@ -33,7 +36,7 @@ jobs:
   node-admin:
     permissions:
       contents: read
-    uses: davcs86/homelab-platform/.github/workflows/platform-node-admin.yml@273e2788338afbbf090bd77331e9518ad9eb76c0f28856b92b93b7bfb52abb5f  # v0.7.0
+    uses: davcs86/homelab-platform/.github/workflows/platform-node-admin.yml@8e06f65d094dbad15636d0a89df8c48adca6f7bbc35fd9fc22e65fd333cb4cca  # v0.11.0
     with:
       environment: production
       state_token_required: true
@@ -41,5 +44,6 @@ jobs:
       registration: ${{ inputs.registration }}
       user: ${{ inputs.user }}
       device: ${{ inputs.device }}
+      confirm: ${{ inputs.confirm }}
       tags: ${{ inputs.tags }}
     secrets: inherit
