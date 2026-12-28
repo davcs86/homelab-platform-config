@@ -1,0 +1,19 @@
+---
+name: backup-drill
+
+# The edge's backup job, now: encrypted archive, push, and a restore into a scratch container, over the tailnet.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-edge          # never overlaps a deploy
+  cancel-in-progress: false
+
+jobs:
+  backup-drill:
+    permissions:
+      contents: read
+    uses: davcs86/homelab-platform/.github/workflows/platform-backup-drill.yml@8e06f65d094dbad15636d0a89df8c48adca6f7bbc35fd9fc22e65fd333cb4cca  # v0.11.0
+    with:
+      environment: production
+    secrets: inherit

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Pin this release (vX.Y.Z), skipping the 14-day cooldown; empty pins the newest release out 14 days
+        description: Pin this release (vX.Y.Z); empty pins the newest release
         required: false
         default: ""
   schedule:
@@ -17,7 +17,7 @@ jobs:
   bump-platform:
     # The template's own pins move by hand; this runs in the repositories made from it.
     if: ${{ !github.event.repository.is_template }}
-    uses: davcs86/homelab-platform/.github/workflows/platform-bump-platform.yml@273e2788338afbbf090bd77331e9518ad9eb76c0f28856b92b93b7bfb52abb5f  # v0.7.0
+    uses: davcs86/homelab-platform/.github/workflows/platform-bump-platform.yml@8e06f65d094dbad15636d0a89df8c48adca6f7bbc35fd9fc22e65fd333cb4cca  # v0.11.0
     with:
       tag: ${{ inputs.tag }}
     secrets: inherit
