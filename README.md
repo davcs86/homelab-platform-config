@@ -19,7 +19,9 @@ Why the platform, its home side and your values are separate repositories:
    `policy/policy.hujson` (headscale tags and grants) to match.
 3. **Keys, secrets and settings**: follow the platform's *Rebuild from scratch* section
    ([README](https://github.com/davcs86/homelab-platform#rebuild-from-scratch)): five ed25519 keys, your recipients in
-   `.sops.yaml`, the `production` environment (a required reviewer and its secrets) and the repository settings.
+   `.sops.yaml`, the `production` environment (its secrets, and a required reviewer) and the repository settings.
+   In a private repository GitHub [doesn't enforce the reviewer](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+   on the Free, Pro and Team plans, nor a ruleset on Free.
    Also create the **`PUSH_TOKEN`** secret in the `production` environment: `init-secrets`, `node-admin` and `deploy` commit
    state to `main` with it, and stop at their first step without it ("main only accepts PRs: set the PUSH_TOKEN secret").
    It is a fine-grained personal access token of yours: only this repository, **Contents: Read and write**, with an expiry. Restrict
